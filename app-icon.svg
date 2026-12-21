@@ -1,15 +1,13 @@
-<svg viewBox="0 0 1024 1024" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 48 48" fill="none">
   <defs>
-    <linearGradient id="vidflux-icon-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#C4B5FD"/>
-      <stop offset="0.5" stop-color="#6EE7B7"/>
-      <stop offset="1" stop-color="#FBCFE8"/>
+    <linearGradient id="ic-vid-bg" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#222436"/><stop offset="1" stop-color="#14151D"/>
+    </linearGradient>
+    <linearGradient id="ic-vid-play" x1="18" y1="17" x2="31" y2="31" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7565FF"/><stop offset="1" stop-color="#00D9E8"/>
     </linearGradient>
   </defs>
-  <rect width="1024" height="1024" rx="256" fill="url(#vidflux-icon-bg)"/>
-  <path d="M384 320 L704 512 L384 704 Z" fill="#0B0A0F" stroke="#0B0A0F" stroke-width="32" stroke-linejoin="round"/>
-  <path d="M736 352 A 160 160 0 0 1 864 512" stroke="#0B0A0F" stroke-width="48" fill="none" stroke-linecap="round"/>
-  <path d="M864 512 L928 448 M864 512 L800 448" stroke="#0B0A0F" stroke-width="48" fill="none" stroke-linecap="round"/>
-  <path d="M288 672 A 160 160 0 0 1 160 512" stroke="#0B0A0F" stroke-width="48" fill="none" stroke-linecap="round"/>
-  <path d="M160 512 L96 576 M160 512 L224 576" stroke="#0B0A0F" stroke-width="48" fill="none" stroke-linecap="round"/>
+  <rect x="1" y="1" width="46" height="46" rx="11.5" fill="url(#ic-vid-bg)" stroke="#00D9E8" stroke-opacity="0.34" stroke-width="1"/>
+  <rect x="10" y="13" width="28" height="22" rx="5" fill="#F4F5F8"/>
+  <path d="M20.5 18.8L30 24L20.5 29.2V18.8Z" fill="url(#ic-vid-play)"/>
 </svg>

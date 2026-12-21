@@ -1,134 +1,62 @@
-# VidFlux
+<div align="center">
 
-**Fast, easy, offline video conversion. Made by [AirSilo](https://airsilo.pages.dev).**
+# VidFlux v2.0.0
 
-VidFlux is a 100% offline video converter for Windows. Convert MP4, MKV, WebM, MOV, AVI, WMV, MP3, FLAC, GIF, and more — no internet required, no telemetry, no uploads. Files never leave your device.
+**Fast, private, 100% offline video & audio converter + quick trimmer. Made by [AirSilo](https://airsilo.space).**
 
-![VidFlux screenshot](docs/screenshot.png)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-7565FF?style=flat-square)](LICENSE)
+[![Platform: Windows x64](https://img.shields.io/badge/Platform-Windows%20x64-00D9E8?style=flat-square)](#)
+[![Engine: FFmpeg 9.1](https://img.shields.io/badge/Engine-FFmpeg%209.1%20(%22Gauss%22)-34D399?style=flat-square)](#features)
+
+[AirSilo Hub](https://airsilo.space) · [VidFlux App Page](https://airsilo.space/vidflux/)
+
+</div>
+
+---
+
+## Overview
+
+**VidFlux v2** is a standalone offline desktop media converter and clip studio for Windows powered by **FFmpeg 9.1 ("Gauss")** with GPU hardware acceleration — zero internet calls, zero uploads, zero watermarks, and zero duration caps.
 
 ---
 
 ## Features
 
-- **100% offline** — bundled FFmpeg, no network calls ever
-- **Hardware acceleration** — AMD AMF, NVIDIA NVENC, Intel QSV auto-detected
-- **Batch queue** — add multiple files, convert sequentially
-- **Per-file presets** — mix formats in one queue
-- **Bitrate slider** — 0–200% of source, floor 6 Mbps, cap 90 Mbps
-- **Resolution presets** — 480p, 720p, 1080p, 1440p, 4K, plus platform targets (YouTube, Instagram, TikTok, Twitter/X)
-- **Trim, remux, extract audio** — one-click presets
-- **10-bit source support** — auto-converts to 8-bit for H.264, native 10-bit for H.265
-- **Persistent queue** — survives app restart, resumable
-- **No tracking, no analytics** — verifiably zero external requests
+- **Hardware-Accelerated Conversion** — Concurrent startup encoder detection for **NVIDIA NVENC**, **Intel Quick Sync (QSV)**, and **AMD AMF** (`H.264`, `H.265 Main10 p010le`, and `AV1`) with seamless CPU fallback (`x264`, `x265`, `SVT-AV1`, `VP9`, `ProRes`, `GIF`).
+- **Quick Trim & Live Preview** — Input-seek start/end clip trimming (`HH:MM:SS` or seconds) with inline preview proxy playback (`generate_preview_proxy`).
+- **Audio Track Controls** — Keep source audio, mute/remove audio per queued job, or mux/replace with an external audio file cleanly, plus audio-only conversions (`FLAC`, `MP3`, `AAC`, `M4A`, `WAV`, `OGG`).
+- **Full-Window Drag & Drop + Folder Scan** — Drop individual files or whole folders (`expand_media_paths`) and inspect every stream locally via `ffprobe` (`probe_file`).
+- **Queue Management** — Real-time progress tracking, status filters (`All`, `Queued`, `Done`, `Failed`), filename search, cancel running job, and one-click **Re-queue / Retry**.
+- **AirSilo Design System & Light / Dark / Auto Mode** — Restyled in `#101115` / `#1A1C22` dark base and `#F3F4FA` / `#FFFFFF` light base with `#7565FF` primary & `#00D9E8` accent, sharp `0px` geometric controls, icon-only theme switcher, and the updated squircle VidFlux emblem.
+- **Privacy & Security** — No telemetry or outbound requests; local Tauri `assetProtocol` scope locked strictly to `$APPDATA/**`.
 
 ---
 
-## Installation
+## Architecture & Stack
 
-### Windows 10 / 11
+- **Desktop Shell & Backend:** Tauri `2` + Rust (`src-tauri/src/lib.rs`) + bundled static `ffmpeg` & `ffprobe` sidecars
+- **Frontend:** React `19.1` + TypeScript `6.0` + Vite `8.0` + Zustand `5.0`
+- **Bundles:** Windows NSIS `.exe` installer and WiX `.msi` installer
 
-Download the latest **`VidFlux_x.x.x_x64-setup.exe`** from [Releases](https://github.com/airsilo/vidflux/releases) and run it.
+### Core Backend Commands (`src-tauri/src/lib.rs`)
 
-- **First launch warning:** Windows SmartScreen may show "Windows protected your PC" because the app isn't code-signed. Click **More info → Run anyway**. This fades as more people install it.
-- **No admin required** — installs per-user.
-- **WebView2** — pre-installed on Windows 10/11. If missing, the installer offers to fetch it.
-
-### System requirements
-
-- Windows 10 (1809+) or Windows 11
-- x64 CPU
-- ~150 MB disk space (mostly FFmpeg)
+`expand_media_paths` · `allow_asset_file` · `probe_file` · `check_ffmpeg` · `resolve_output_path` · `generate_thumbnail` · `generate_preview_proxy` · `delete_thumbnail` · `clear_thumbnails` · `detect_hardware_encoders` · `start_conversion` · `cancel_conversion`
 
 ---
 
-## How to use
+## Development & Building
 
-1. **Add files** — click **Add Videos** in the sidebar, or drag files onto the window.
-2. **Pick a preset** — the sidebar's **Default Output** applies to new files; each queue row has its own dropdown to override.
-3. **Fine-tune** (optional) — click the tune icon on any row to adjust bitrate and resolution.
-4. **Convert** — click **Convert All** or the play button on a single row.
-
----
-
-## Supported formats
-
-**Input:** MP4, MKV, MOV, WebM, AVI, M4V, WMV, FLV, MPG, TS, M2TS, MP3, AAC, FLAC, WAV, OGG, Opus, M4A
-
-**Output:** MP4 (H.264/H.265/AV1), MKV, MOV (H.264/ProRes), WebM (VP9/AV1), M4V, FLV, TS, WMV, AVI, 3GP, MP3, M4A, FLAC, WAV, OGG, GIF
-
----
-
-## Hardware acceleration
-
-VidFlux auto-detects working hardware encoders at launch:
-
-| GPU | Encoder | 8-bit H.264 | 8-bit H.265 | 10-bit H.265 |
-|---|---|---|---|---|
-| NVIDIA GTX 1000+ | NVENC | ✅ | ✅ | ✅ |
-| AMD RX 6000+ | AMF | ✅ | ✅ | ✅ |
-| AMD RX 5000 or older | AMF | ✅ | ✅ | ❌ |
-| Intel Ice Lake+ | QSV | ✅ | ✅ | ✅ |
-| No GPU | libx264/x265 | ✅ | ✅ | ✅ (slower) |
-
-You can force CPU encoding in the sidebar if hardware output doesn't meet your quality standards.
-
----
-
-## Known limitations
-
-- **Drag-and-drop from "Recent Files" in Explorer doesn't work** — known Tauri/WebView2 bug on Windows 11. Use the file picker instead, or drag from a normal folder.
-- **No trimming yet** — planned for v2.0.
-- **No subtitle burn-in yet** — planned for v2.0.
-- **One job at a time** — concurrent conversions planned for v2.0.
-
----
-
-## Development
-
-Built with Tauri 2 + Rust + React + TypeScript.
-
-```bash
-# Install dependencies
+```powershell
+cd G:\Airsilo\apps\vidflux
 npm install
-
-# Run dev server
 npm run tauri dev
-
-# Build installers
 npm run tauri build
 ```
 
-**Project structure:**
-
-```
-src/                 React frontend
-  App.tsx            Main UI
-  index.css          All styles
-  store/             Zustand state
-  hooks/             Custom hooks
-src-tauri/           Rust backend
-  src/lib.rs         Tauri commands
-  binaries/          Bundled FFmpeg/ffprobe
-  tauri.conf.json    App config
-```
+Release `.exe` (NSIS) and `.msi` installers are built via Tauri bundler configuration (`src-tauri/tauri.conf.json`).
 
 ---
 
 ## License
 
 **GNU General Public License v3.0** — see [LICENSE](LICENSE).
-
-VidFlux bundles FFmpeg with GPL components (x264, x265), which requires the entire distribution to be GPL-licensed.
-
----
-
-## Credits
-
-- [FFmpeg](https://ffmpeg.org) — the engine
-- [Tauri](https://tauri.app) — the app framework
-- [Roboto](https://fonts.google.com/specimen/Roboto) + [Material Symbols](https://fonts.google.com/icons) — typography and icons
-- [Zustand](https://github.com/pmndrs/zustand) — state management
-
----
-
-Made with ❤️ by [AirSilo](https://airsilo.pages.dev)

@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "VidFlux",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "identifier": "com.airsilo.vidflux",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -29,7 +29,7 @@
       "csp": null,
       "assetProtocol": {
         "enable": true,
-        "scope": ["**"]
+        "scope": ["$APPDATA/**", "$APPDATA/thumbnails/**", "$APPDATA/previews/**"]
       }
     }
   },
@@ -39,8 +39,8 @@
     "publisher": "AirSilo",
     "copyright": "© 2026 AirSilo",
     "category": "Utility",
-    "shortDescription": "Fast, offline video converter.",
-    "longDescription": "VidFlux is a 100% offline video converter. Convert MP4, MKV, WebM, MP3, GIF, and more — no internet required, no telemetry, no uploads.",
+    "shortDescription": "Fast, 100% offline video & audio converter.",
+    "longDescription": "VidFlux v2 is a 100% offline hardware-accelerated video and audio converter powered by FFmpeg 9.1. Convert MP4, MKV, MOV, ProRes, WebM, AV1, FLAC, MP3, GIF, trim clips, and process batch queues locally — zero uploads, zero tracking.",
     "externalBin": [
       "binaries/ffmpeg",
       "binaries/ffprobe"

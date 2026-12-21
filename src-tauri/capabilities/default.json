@@ -19,6 +19,8 @@
     "opener:allow-reveal-item-in-dir",
     "dialog:allow-open",
     "dialog:allow-message",
+    "dialog:allow-ask",
+    "dialog:allow-confirm",
     {
       "identifier": "shell:allow-execute",
       "allow": [

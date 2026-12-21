@@ -9,6 +9,7 @@ export type JobStatus =
   | "cancelled";
 
 export type CropMode = "pad" | "crop";
+export type AudioMode = "keep" | "remove" | "replace" | "mix";
 
 export interface QueueJob {
   id: string;
@@ -22,8 +23,11 @@ export interface QueueJob {
   videoHeight: number;
   sourceBitrate: number;
   videoCodec: string;
+  pixelFormat: string;
   hasVideo: boolean;
+  hasAudio: boolean;
   thumbnailPath?: string;
+  previewProxyPath?: string;
   status: JobStatus;
   presetId: string;
   startRequested: boolean;
@@ -38,6 +42,14 @@ export interface QueueJob {
   bitratePercent: number;
   targetResolution: string;
   cropMode: CropMode;
+  trimStart: string;
+  trimEnd: string;
+  audioMode: AudioMode;
+  customAudioPath: string;
+  customAudioName: string;
+  loopCustomAudio: boolean;
+  originalAudioGain: number;
+  customAudioGain: number;
 }
 
 interface QueueState {
@@ -86,9 +98,23 @@ export const useQueueStore = create<QueueState>()(
       onRehydrateStorage: () => (state) => {
         if (!state) return;
         state.jobs = state.jobs.map((j) => {
-          if (j.status === "running") {
+          const legacyMute = (j as QueueJob & { muteAudio?: boolean }).muteAudio;
+          const base: QueueJob = {
+            ...j,
+            pixelFormat: j.pixelFormat ?? "",
+            hasAudio: j.hasAudio ?? true,
+            trimStart: j.trimStart ?? "",
+            trimEnd: j.trimEnd ?? "",
+            audioMode: j.audioMode ?? (legacyMute ? "remove" : "keep"),
+            customAudioPath: j.customAudioPath ?? "",
+            customAudioName: j.customAudioName ?? "",
+            loopCustomAudio: j.loopCustomAudio ?? false,
+            originalAudioGain: j.originalAudioGain ?? 1,
+            customAudioGain: j.customAudioGain ?? 1,
+          };
+          if (base.status === "running") {
             return {
-              ...j,
+              ...base,
               status: "queued",
               progress: 0,
               speed: "",
@@ -99,10 +125,10 @@ export const useQueueStore = create<QueueState>()(
               error: undefined,
             };
           }
-          if (j.status === "queued" && j.startRequested) {
-            return { ...j, startRequested: false };
+          if (base.status === "queued" && base.startRequested) {
+            return { ...base, startRequested: false };
           }
-          return j;
+          return base;
         });
         state.runningJobId = null;
       },

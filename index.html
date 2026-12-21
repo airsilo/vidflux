@@ -1,14 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0B0A0F" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:;style-src 'self' 'unsafe-inline';font-src 'self' data:;img-src 'self' data: blob: asset: http://asset.localhost;media-src blob:;connect-src 'self' ipc: http://ipc.localhost;worker-src blob:;form-action 'none';base-uri 'none'" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <title>VidFlux by AirSilo</title>
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#101115" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:;style-src 'self' 'unsafe-inline';font-src 'self' data:;img-src 'self' data: blob: asset: http://asset.localhost;media-src 'self' blob: asset: http://asset.localhost;connect-src 'self' ipc: http://ipc.localhost;worker-src blob:;form-action 'none';base-uri 'none'" />
+    <title>VidFlux v2 · by AirSilo</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('airsilo_theme') || localStorage.getItem('vidflux:theme') || 'dark';
+          var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved = saved === 'auto' ? (sysDark ? 'dark' : 'light') : saved;
+          document.documentElement.setAttribute('data-theme', resolved);
+          document.documentElement.setAttribute('data-theme-mode', saved);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
